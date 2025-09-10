@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Medical Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4faff;
+      color: #2c3e50;
+    }
+    h2 {
+      font-family: 'Roboto Slab', serif;
+      color: #00695c;
+      font-weight: 600;
+    }
+    .card {
+      border: none;
+      border-radius: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+    }
+    .card-title {
+      font-weight: 600;
+      color: #004d40;
+    }
+    .btn {
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background-color: #0277bd;
+      border: none;
+    }
+    .btn-success {
+      background-color: #2e7d32;
+      border: none;
+    }
+    .btn-warning {
+      background-color: #f9a825;
+      border: none;
+      color: #fff;
+    }
+    .btn-outline-primary {
+      border-color: #0277bd;
+      color: #0277bd;
+    }
+    .btn-outline-primary:hover {
+      background-color: #0277bd;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+<div class="container mt-5 p-4" style="background-color: #f1f3f6; border-radius: 16px;">
+  <h2 class="mb-4 text-center">Welcome, Dr. <%= user.name %> </h2>
+
+  <div class="row g-4">
+    <!-- Profile Card -->
+    <div class="col-md-4">
+      <div class="card text-center h-100 shadow-sm" style="background-color:#dee9f5;">
+        <div class="card-body">
+          <i class="bi bi-person-badge" style="font-size:2.2rem; color:#0d6efd;"></i>
+          <h5 class="card-title mt-3">My Profile</h5>
+          <p class="card-text">View and update your profile details.</p>
+          <% if (doctor) { %>
+            <a href="/doctors/<%= doctor._id %>" class="btn btn-outline-primary">View Profile</a>
+          <% } %>
+          <a href="/doctors/profile/edit" class="btn btn-primary mt-2">Edit Profile</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability Card -->
+    <div class="col-md-4">
+      <div class="card text-center h-100 shadow-sm" style="background-color:#e6f4ea;">
+        <div class="card-body">
+          <i class="bi bi-calendar-check" style="font-size:2.2rem; color:#198754;"></i>
+          <h5 class="card-title mt-3">Manage Availability</h5>
+          <p class="card-text">Set working days, timings, and slots.</p>
+          <a href="/doctors/availability" class="btn btn-success">Manage</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointments Card -->
+    <div class="col-md-4">
+      <div class="card text-center h-100 shadow-sm" style="background-color:#fff3cd;">
+        <div class="card-body">
+          <i class="bi bi-journal-medical" style="font-size:2.2rem; color:#ffc107;"></i>
+          <h5 class="card-title mt-3">Appointments</h5>
+          <p class="card-text">Approve, cancel, or manage bookings.</p>
+          <a href="/appointments/doctor" class="btn btn-warning">View Appointments</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

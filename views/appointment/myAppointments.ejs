@@ -1,0 +1,42 @@
+<div class="container py-5" style="font-family: 'Poppins', sans-serif;">
+  <h2 class="mb-4 text-center" style="font-family: 'Roboto Slab', serif; color: #00695c;">My Appointments</h2>
+
+  <% if (!appointments || appointments.length === 0) { %>
+    <div class="alert alert-info text-center">No appointments booked yet.</div>
+    <div class="text-center mt-3">
+      <a href="/" class="btn btn-primary">Go to Home</a>
+    </div>
+  <% } else { %>
+    <div class="list-group">
+      <% appointments.forEach(appt => { %>
+        <div class="list-group-item d-flex justify-content-between align-items-center shadow-sm mb-3 rounded-3" style="background-color: #e3f7f3;">
+          <div>
+            <strong>Doctor:</strong> <%= appt.doctor?.user?.name || "Doctor removed" %><br>
+            <strong>Date:</strong> <%= appt.date ? appt.date.toDateString() : "N/A" %><br>
+            <strong>Status:</strong>
+            <span class="fw-bold px-2 py-1 rounded-pill 
+              <%= appt.status === 'pending' ? 'bg-warning text-dark' : appt.status === 'approved' ? 'bg-success text-white' : 'bg-danger text-white' %>">
+              <%= appt.status.charAt(0).toUpperCase() + appt.status.slice(1) %>
+            </span>
+          </div>
+          <% if (appt.status === "pending") { %>
+            <form action="/patient/appointments/<%= appt._id %>/cancel" method="POST">
+              <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+            </form>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+    <div class="text-center mt-3">
+      <a href="/" class="btn btn-secondary">Go to Home</a>
+    </div>
+  <% } %>
+</div>
+
+<style>
+  .list-group-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+</style>
