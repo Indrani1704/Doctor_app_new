@@ -2,26 +2,26 @@
 const User = require("../models/User");
 const Doctor = require("../models/Doctor");
 
-// 🔹 Show register page
+//  Show register page
 exports.getRegister = (req, res) => {
   res.render("auth/register", { title: "Register" });
 };
 
-// 🔹 Show login page
+//  Show login page
 exports.getLogin = (req, res) => {
   res.render("auth/login", { title: "Login" });
 };
 
-// 🔹 Handle registration
+//  Handle registration
 exports.register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
 
-    // 1️⃣ Create user
+    //  Create user
     const user = new User({ name, email, password, role });
     await user.save();
 
-    // 2️⃣ If doctor, create doctor profile
+    //  If doctor, create doctor profile
     if (role === "doctor") {
       const { specialization, qualification, experience, location, about } = req.body;
 
@@ -45,7 +45,7 @@ exports.register = async (req, res) => {
   }
 };
 
-// 🔹 Handle login
+//  Handle login
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -87,7 +87,7 @@ exports.login = async (req, res) => {
   }
 };
 
-// 🔹 Handle logout
+//  Handle logout
 exports.logout = (req, res) => {
   req.session.destroy(() => {
     res.redirect("/auth/login");

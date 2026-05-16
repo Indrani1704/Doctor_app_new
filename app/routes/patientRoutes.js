@@ -12,25 +12,22 @@ try {
 }
 
 // 📌 Patient Dashboard
-router.get("/dashboard", ensureAuthenticated, async (req, res) => {
+router.get('/dashboard', async (req, res) => {
   try {
-    // If you have login: use req.user._id
-    // For now fallback to all appointments
-    const appointments = await Appointment.find()
-      .populate("doctor")
-      .populate("patient")
-      .sort({ date: 1 });
+    const appointments = await Appointment.find({ patient: req.user._id })
+      .populate({
+        path: 'doctor',                // populate the doctor reference
+        populate: { path: 'user', select: 'name' } // populate nested user object
+      })
+      .exec();
 
-    res.render("patients/dashboard", {
-      title: "Patient Dashboard",
-      appointments,
-      user: req.user || null,
-    });
+    res.render('patients/dashboard', { appointments }); // pass to EJS
   } catch (err) {
     console.error(err);
-    res.status(500).send("Server Error");
+    res.status(500).send('Server Error');
   }
 });
+
 
 // 📌 Cancel Booking
 router.post("/appointments/:id/cancel", ensureAuthenticated, async (req, res) => {

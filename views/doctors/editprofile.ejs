@@ -1,107 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Edit Profile</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<form method="POST" action="/doctors/edit" enctype="multipart/form-data">
+  <div class="card p-4 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <h2 class="mb-3 text-center" style="font-family: 'Roboto Slab', serif; color: #00695c;">Edit Profile</h2>
 
-  <!-- Medical Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Flash messages -->
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success rounded-pill text-center"><%= success %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-danger rounded-pill text-center"><%= error %></div>
+    <% } %>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="text" class="form-control" 
+                 id="qualification" name="qualification" value="<%= doctor?.qualification || '' %>">
+          <label for="qualification">Qualification</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-floating">
+          <select class="form-select" 
+                  id="specialization" name="specialization">
+            <% specs.forEach(s => { %>
+              <option value="<%= s._id %>" <%= doctor?.specialization?.toString() === s._id.toString() ? 'selected' : '' %>><%= s.name %></option>
+            <% }) %>
+          </select>
+          <label for="specialization">Specialization</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="number" class="form-control" 
+                 id="experienceYears" name="experienceYears" value="<%= doctor?.experienceYears || 0 %>">
+          <label for="experienceYears">Experience (Years)</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="text" class="form-control" 
+                 id="location" name="location" value="<%= doctor?.location || '' %>">
+          <label for="location">Location</label>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-floating">
+          <textarea class="form-control" 
+                    id="about" name="about" style="height: 120px;"><%= doctor?.about || '' %></textarea>
+          <label for="about">About</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="number" min="0" class="form-control" 
+                 id="fees" name="fees" value="<%= doctor?.fees || 0 %>" required>
+          <label for="fees">Consultation Fee (₹)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <button type="submit" class="btn btn-primary px-4 rounded-pill shadow-sm">
+        <i class="bi bi-save me-1"></i> Save Changes
+      </button>
+      <a href="/doctors/<%= doctor._id %>" class="btn btn-outline-secondary px-4 rounded-pill shadow-sm">
+        Cancel
+      </a>
+    </div>
+  </div>
 
   <style>
-    body {
-      background-color: #f4faff;
-      font-family: 'Poppins', sans-serif;
+    .form-control:focus, .form-select:focus {
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
     }
-    h2 {
-      font-family: 'Roboto Slab', serif;
-      font-weight: 600;
-      color: #00695c;
-    }
-    .card-custom {
-      background: #fff;
-      border-radius: 14px;
-      padding: 30px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    }
-    .form-label {
-      font-weight: 500;
-      color: #2c3e50;
-    }
-    .btn-primary {
-      background-color: #00796b;
-      border: none;
-      border-radius: 8px;
-      font-weight: 500;
-    }
-    .btn-primary:hover {
-      background-color: #00695c;
-    }
-    .profile-preview {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 50%;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-      border: 3px solid #fff;
+    .form-floating > label {
+      font-size: 0.85rem;
     }
   </style>
-</head>
-<body>
-<div class="container mt-5">
-  <div class="card-custom">
-    <h2 class="mb-4 text-center">Edit Profile</h2>
-
-    <form method="POST" action="/doctors/profile" enctype="multipart/form-data">
-      <div class="mb-3">
-        <label class="form-label">Qualification</label>
-        <input type="text" class="form-control shadow-sm" name="qualification" value="<%= doctor?.qualification || '' %>" />
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">Specialization</label>
-        <select class="form-select shadow-sm" name="specialization">
-          <% specs.forEach(s => { %>
-            <option value="<%= s._id %>" <%= doctor?.specialization?.toString() === s._id.toString() ? 'selected' : '' %>>
-              <%= s.name %>
-            </option>
-          <% }) %>
-        </select>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">Experience (Years)</label>
-        <input type="number" class="form-control shadow-sm" name="experienceYears" value="<%= doctor?.experienceYears || 0 %>" />
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">Location</label>
-        <input type="text" class="form-control shadow-sm" name="location" value="<%= doctor?.location || '' %>" />
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">About</label>
-        <textarea class="form-control shadow-sm" name="about" rows="4"><%= doctor?.about || '' %></textarea>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">Profile Photo</label>
-        <% if (doctor?.photo) { %>
-          <div class="mb-3 text-center">
-            <img src="/uploads/<%= doctor.photo %>" alt="Profile photo" class="profile-preview">
-          </div>
-        <% } %>
-        <input type="file" class="form-control shadow-sm" name="photo" accept="image/*" />
-      </div>
-
-      <div class="text-center mt-4">
-        <button type="submit" class="btn btn-primary px-4">
-          <i class="bi bi-save"></i> Save Changes
-        </button>
-      </div>
-    </form>
-  </div>
-</div>
-</body>
-</html>
+</form>

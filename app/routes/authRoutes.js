@@ -15,13 +15,18 @@ router.get("/register", authController.getRegister);
 router.post("/register", upload.single("photo"), authController.register);
 
 // --- Login ---
-router.post("/login", 
-  passport.authenticate("local", {
-    failureRedirect: "/auth/login",
-    failureFlash: true,
-  }),
-  authController.login
-);
+router.post("/login", passport.authenticate("local", {
+  failureRedirect: "/auth/login",
+  failureFlash: true,
+}), (req, res) => {
+  if (req.user.role === "admin") {
+    return res.redirect("/admin/dashboard");
+  } else if (req.user.role === "doctor") {
+    return res.redirect("/doctors/dashboard");
+  } else {
+    return res.redirect("/patient/dashboard");
+  }
+});
 
 // --- Logout ---
 router.get("/logout", authController.logout);

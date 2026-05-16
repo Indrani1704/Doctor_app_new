@@ -31,10 +31,9 @@ app.use(express.static(path.join(__dirname, "public")));
 // Serve uploaded files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-
 // Enable layouts
 app.use(expressLayouts);
-app.set("layout", "layouts/main");  // default layout file
+app.set("layout", "layouts/main"); // default layout file
 
 // View engine
 app.set("views", path.join(__dirname, "views"));
@@ -50,9 +49,7 @@ app.use(
       mongoUrl: process.env.MONGO_URI,
       collectionName: "sessions",
     }),
-    cookie: {
-      maxAge: 1000 * 60 * 60 * 24, // 1 day
-    },
+    cookie: { maxAge: 1000 * 60 * 60 * 24 }, // 1 day
   })
 );
 
@@ -73,23 +70,19 @@ app.use((req, res, next) => {
   next();
 });
 
-// Routes (✅ no duplicates)
+// Routes
 app.use("/", require("./app/routes/index"));
 app.use("/auth", require("./app/routes/authRoutes"));
-app.use("/doctors", require("./app/routes/doctorRoutes"));
+app.use("/doctors", require("./app/routes/doctorRoutes"));   // ✅ keep only once
 app.use("/appointments", require("./app/routes/appointmentRoutes"));
 app.use("/admin", require("./app/routes/adminRoutes"));
 app.use("/patient", require("./app/routes/patientRoutes"));
+app.use("/dashboard", require("./app/routes/doctorRoutes"));  
 
-// app.js
-const doctorRoutes = require("./app/routes/doctorRoutes");
-
-
-// Mount under /doctors (plural)
-app.use("/doctors", doctorRoutes);
 
 // Start server
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3009;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(` Admin Dashboard: http://localhost:${PORT}/admin/dashboard`);
 });

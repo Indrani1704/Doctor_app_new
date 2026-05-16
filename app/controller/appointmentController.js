@@ -3,19 +3,23 @@ const Doctor = require("../models/Doctor");
 
 // 1️⃣ Show all appointments for the logged-in patient
 exports.myAppointments = async (req, res) => {
-    try {
-        const appointments = await Appointment.find({ patient: req.user._id })
-            .populate({
-                path: "doctor",
-                populate: { path: "user", select: "name email" } // nested population
-            })
-            .populate("doctor.specialization", "name"); // optional
-        res.render("appointment/myAppointments", { appointments });
-    } catch (err) {
-        console.error(err);
-        res.status(500).send("Server Error");
-    }
+  try {
+    const appointments = await Appointment.find({ patient: req.user._id })
+      .populate({
+        path: "doctor",
+        populate: { path: "user", select: "name email" }
+      });
+
+    console.log("Appointments with populated doctor:", JSON.stringify(appointments, null, 2));
+
+    res.render("appointment/myAppointments", { appointments });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Server Error");
+  }
 };
+
+
 
 // 2️⃣ Show booking page (all doctors)
 exports.showBookingPage = async (req, res) => {
@@ -121,3 +125,4 @@ exports.myAppointmentsByDoctor = async (req, res) => {
         res.status(500).send("Server Error");
     }
 };
+

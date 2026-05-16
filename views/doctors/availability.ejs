@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manage Availability</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-  <!-- Medical Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -45,9 +44,43 @@
       background-color: #fdfdfd;
       border: 1px solid #e0e0e0;
     }
+    /* Navbar styles */
+    .navbar {
+      background-color: #00695c;
+    }
+    .navbar .navbar-brand {
+      color: #fff;
+      font-weight: 700;
+    }
+    .navbar .navbar-brand:hover {
+      color: #c8e6c9;
+    }
+    .navbar-nav .nav-link {
+      color: #fff;
+      font-weight: 500;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #c8e6c9;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/">MediLink Doctor⚕️</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+        
+        </ul>
+      </div>
+    </div>
+  </nav>
+
 <div class="container mt-5">
   <div class="card-custom">
     <h2 class="mb-4 text-center">Manage Availability</h2>
@@ -76,8 +109,8 @@
           <input type="time" class="form-control shadow-sm" name="endTime" required />
         </div>
         <div class="col-md-3">
-          <label class="form-label">Slot (minutes)</label>
-          <input type="number" class="form-control shadow-sm" name="slotMinutes" value="30" required />
+          <label class="form-label">Slot (hours)</label>
+          <input type="number" class="form-control shadow-sm" name="slotHours" value="1" required />
         </div>
       </div>
 
@@ -94,17 +127,15 @@
     <h4 class="mb-3">Your Current Availability</h4>
     <% if (doctor.availability.length > 0) { %>
       <ul class="list-group">
-        <% doctor.availability.forEach((slot, idx) => { %>
+        <% doctor.availability.forEach((slot, index) => { %>
           <li class="list-group-item d-flex justify-content-between align-items-center">
             <span>
-              <strong><%= ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][slot.dayOfWeek] %></strong> :
-              <%= slot.startTime %> - <%= slot.endTime %> 
-              (<%= slot.slotMinutes %> min slots)
+              <strong><%= ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][slot.dayOfWeek] %></strong>:
+              <%= slot.startTime %> - <%= slot.endTime %>
+              (<%= slot.slotHours %> hours slots)
             </span>
-            <a href="/dashboard/availability/delete/<%= idx %>" 
-               class="btn btn-sm btn-danger">
-              <i class="bi bi-trash"></i> Remove
-            </a>
+
+            <a href="/dashboard/availability/delete/<%= index %>" class="btn btn-danger btn-sm">Remove</a>
           </li>
         <% }) %>
       </ul>
@@ -115,5 +146,7 @@
     <% } %>
   </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

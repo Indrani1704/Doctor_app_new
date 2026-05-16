@@ -25,6 +25,8 @@ const doctorSchema = new mongoose.Schema(
     about: { type: String, maxlength: 500 },
     photo: { type: String },
     availability: [availabilitySchema],
+  
+
   },
   { timestamps: true }
 );
